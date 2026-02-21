@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>女忍者雪月: 戦乱の時代を生き抜く</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Digest Carousel ─── */
+    .carousel-wrap {
+      background: linear-gradient(180deg, #0f1a2f 0%, #0a0e18 100%);
+      padding: 24px 0 20px;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 calc((100vw - min(85vw, 600px)) / 2);
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 min(85vw, 280px);
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+      aspect-ratio: 3/2;
+    }
+    .carousel-slide:active { transform: scale(0.97); }
+    .carousel-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      padding: 28px 12px 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: var(--serif);
+      line-height: 1.4;
+    }
+    .carousel-ch {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-right: 6px;
+      font-family: var(--sans);
+      letter-spacing: 0.06em;
+    }
+    .carousel-dots {
+      text-align: center;
+      padding-top: 12px;
+    }
+    .carousel-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+    @media (min-width: 600px) {
+      .carousel-slide { flex: 0 0 280px; }
+      .carousel-track { padding: 0 calc((100vw - 900px) / 2); gap: 18px; }
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-meta {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .char-meta span {
+      background: rgba(74,158,255,0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+    .char-appearance {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      border-left: 2px solid var(--chapter-border);
+      padding-left: 10px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* --- TTS Read Aloud --- */
+    .tts-fab {
+      position: fixed; bottom: 80px; right: 20px; z-index: 200;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tts-fab:hover { transform: scale(1.1); }
+    .tts-fab.speaking { background: #e74c3c; animation: tts-pulse 1.5s infinite; }
+    @keyframes tts-pulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(231,76,60,0.7); }
+    }
+    .tts-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(20,20,30,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--chapter-border);
+      padding: 10px 16px; display: none;
+      align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 0.85rem;
+    }
+    .tts-bar.active { display: flex; flex-wrap: wrap; }
+    .tts-bar button {
+      background: none; border: 1px solid var(--text-secondary);
+      color: var(--text-primary); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 0.8rem;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .tts-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .tts-bar .tts-info {
+      flex: 1; color: var(--text-secondary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 80px;
+    }
+    .tts-bar .tts-speed {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--text-secondary); font-size: 0.75rem;
+    }
+    .tts-bar .tts-speed input { width: 60px; accent-color: var(--accent); }
+    body.light .tts-bar {
+      background: rgba(245,245,240,0.95); border-top-color: #ddd;
+    }
+    body.light .tts-bar button { border-color: #999; color: #333; }
+    body.light .tts-bar .tts-info { color: #666; }
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">女忍者雪月: 戦乱の時代を生き抜く</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — OLLAMA + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a><a href="#chapter-9">第9章</a><a href="#chapter-10">第10章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">里への帰還</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">新たな任務</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">密会と罠</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">裏切り者の告白</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">新たな敵の登場</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">里への裏切り者の報告</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">裏切り者との決闘</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">敵対勢力との協定</span></a>
+        <a href="#chapter-9" class="toc-item"><span class="toc-num">9</span><span class="toc-label">里への帰還と復讐</span></a>
+        <a href="#chapter-10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">平和への道程</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">雪月</div>
+        <div class="char-meta"><span>主人公</span><span>18歳</span></div>
+        <div class="char-appearance">短い黒髪に切れ長の目に、白と青を基調とした忍び装束。</div>
+        <div class="char-desc">冷静沈着で勇敢。厳しい訓練により鍛え抜かれているが、心は優しい。</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">秋田十兵衛</div>
+        <div class="char-meta"><span>サブキャラ</span><span>35歳</span></div>
+        <div class="char-appearance">目立たない茶色い髪と地味な服装。忍びに必要な知識を幅広く持つ。</div>
+        <div class="char-desc">寡黙だが信頼性がある。雪月の良き相棒として行動する。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">里への帰還</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第1章　里への帰還</p>
+
+        <p>薄暮の空に溶け込むように、雪月は山道を下ってきた。森から風が吹き抜けてきて、青々とした葉っぱ越しにくすんだ光と匂いが混ざり合う。彼女の足元には草花が咲き乱れ、その香りと共に、遠くで聞こえる里の鐘楼の音。</p>
+
+        <p>「雪月さん！」</p>
+
+        <p>急に声がかかり、肩を振り向いた。秋田十兵衛だった。</p>
+        <p>「帰って来られたんですね」</p>
+        <p>彼女の視線はわずかに上向きになり、雲間から僅かな光が射してくる。汗と泥でベトベトになった顔を手のひらで拭った。</p>
+
+        <p>二人とも黙り込む。それぞれが思い出したことを口に出さないまま、山道を下る。</p>
+        <p>里についた頃には夜が更けてきた。暖簾に掲げられた赤い提灯が揺れていて、その光は木々の間から見える家々へと伸びていく。</p>
+
+        <p>「雪月さん」</p>
+        <p>秋田十兵衛が声を潜めて言った。「大変なことになりました」</p>
+
+        <p>里では既に戦闘が始まっており、家の壁に打ち付けられた矢の羽根や刃先が夜空を見上げていた。それでも人々は火事を防ぐために頑張っていた。</p>
+
+        <p>雪月は何も言わずに手に持った短刀を鞘に戻した。</p>
+        <p>「行きます」</p>
+
+        <p>里へと入ると、すぐに彼女を呼ぶ声があった。「雪月さん！ ここです」</p>
+        <p>駆け寄る足音と共に視界が開けてきた。そこには村長の息子である源三郎が立っていた。</p>
+
+        <p>「お帰りなさい」</p>
+
+        <p>雪月は黙って深呼吸した。</p>
+        <p>「里で何が起こったのか、詳しく話して欲しい」と静かに言った。</p>
+
+        <p>夜風が肌を撫でる感覚。「今からですね」</p>
+        <p>暗闇と光の狭間を行く源三郎。その背中には火薬や矢羽根が散乱していた。</p>
+        <p>雪月は彼の姿を見つめながら歩み続けた。足元からは草花の甘い香り、そして遠くで聞こえる人波の中から漏れる話し声。</p>
+
+        <p>里での再会シーンでは、多くの人たちに囲まれていた。懐かしい顔たちが次々と現れ、雪月はそれぞれを丁寧な言葉遣いで迎えた。「お久しぶりです」という挨拶が繰り返される中で彼女の表情は変わらなかった。</p>
+
+        <p>「無事に戻ってきてくれてありがとう」</p>
+
+        <p>里の者たちは囁くように言った。その声の中には安堵もあった。</p>
+        <p>雪月は何度も頭を下げるしかできなかった。「忠実に仕えさせていただきます」</p>
+        <p>闇夜が広がる中、彼女は一言一句丁寧な返事をしていった。</p>
+
+        <p>里の火照った空気が冷たくなっていく様子と共に、人々から離れた雪月は一人立ち去ると決めていた。再び暗い山道を下りていく足音だけが残っていた。</p>
+        <p>その足元には草花たちが揺れていて、夜風に撫でられながら揺れ動く光と匂いを感じていた。</p>
+
+        <p>里の鐘楼からは静かだが厳かな響きが聞こえてくる。空は少しずつ明るくなり始めているように見えた。</p>
+        <p>彼女の背後から人々の声が遠ざかる音、そして新たな日への訪れを告げるような風に吹かれながら、雪月は山道へと足を進めていった。</p>
+
+        <p>それだけだった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">新たな任務</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第2章　新たな任務</p>
+
+        <p>雨が止んだ直後の空には、まだ雲の薄い影が浮かんでいた。湿った風に混ざる新緑と土の匂い。遠方で聞こえる鳥の声は静寂の中に溶け込んでいく。</p>
+
+        <p>山伏のような格好をした男が現れた。「源三郎殿から、お前の新たな任務について詳しい話を聞いてきた」</p>
+
+        <p>秋田十兵衛からの言葉を受け止め、雪月は深く頭を下げた。里で育った彼女もまた、戦乱の世に生きる忍者としての道を選ぶ。</p>
+
+        <p>「豊臣秀吉との接触が必要だとね」</p>
+        <p>男が伝える。</p>
+        <p>「忠誠心と能力を見込まれている証拠だ。」</p>
+
+        <p>雪月は静かにうなずいた。「了解しました。いつ、どこで？」</p>
+
+        <p>「明日の未明、隣町にある茶屋から始める事になるだろう。大名達からの情報収集を進めていくことだ」</p>
+        <p>男が説明する。</p>
+        <p>「この任務において、お前の素質は大いに役立つはずだよ」</p>
+
+        <p>雪月は何も言わなかった。</p>
+
+        <p>静寂の中、彼女は頭上高く浮かぶ雲から漏れる光を感じた。それは薄暗さを掻き分けて微かな温もりを与えていた。</p>
+        <p>「ありがとうございます」</p>
+        <p>声が響く。「任務の準備を始めてください。」</p>
+
+        <p>男が去った後も雪月はその場に立ち尽くしていた。</p>
+
+        <p>翌朝、街並みから漂う匂いの中で彼女は新たな一歩を踏み出す。</p>
+        <p>人々の生活に交じりながら忍び足で進む彼女の姿は静けさの中に溶け込んでいく。茶屋までの道程は短かったが、その間には様々な表情があった。</p>
+
+        <p>「大名達から情報を引き出すなんて簡単なことではない」</p>
+        <p>独り言を囁く。「しかし、これが任務だ」</p>
+
+        <p>雨上がりの朝日が薄い雲を通して静かな光を放つ。</p>
+        <p>雪月は茶屋へと向かう足取りに力を込めた。ここからは新たな世界が始まる。</p>
+
+        <p>「ようこそ」と声が聞こえたとき、彼女は既に戦闘態勢になっていた。「豊臣秀吉殿」と名乗った男の姿を一瞬で読み取る。</p>
+        <p>その場での対応を決める寸前、「雪月」</p>
+        <p>と呼ばれた。</p>
+
+        <p>「初対面ですね。」</p>
+
+        <p>冷静な視線を向けられ、雪月は僅かに頭を下げた。「ご用件は何ですか？」</p>
+
+        <p>男の口元がわずかな笑みを浮かべる。</p>
+        <p>「情報収集についてだよ」と返答した。「お前の能力を見せてもらいたいんだ。」</p>
+        <p>その瞬間、雲から漏れる光は静寂の中に微細な音色を持ち始める。</p>
+
+        <p>雪月は何も言わなかったが、「承知しました」の声を口にした。</p>
+        <p>「貴重なお時間をいただきありがとうございます」</p>
+
+        <p>男との初対面が終わりかけた頃にはもう彼女はその場から去っていた。雲間に光る朝日は、やがて完全な晴れ間へと変わり始めた。</p>
+
+        <p>雨上がりのもようの中で、新たな道程が始まる。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">密会と罠</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第3章　密会と罠</p>
+
+        <p>薄暗い林の中、土の匂いが鼻腔いっぱいに広がる。雨粒が静かに葉っぱの上で弾け合う音。木々が風に乗ってそよぐ様子はまるで秘密を囁くように聞こえる。その場所には既知と未知との狭間がある。</p>
+
+        <p>「来たな」</p>
+
+        <p>雪月の前に一人の男が現れた。彼は仲間に思われた人物だが、裏切り者だと見せられた。「何か用だ」雪月に向き合うときれいさっぱりとした表情を浮かべるだけだった。</p>
+
+        <p>周囲を見回すと、目には見えない敵味方の位置関係が分かる。秋田十兵衛は既に対応しているようだ。二人で息を合わせて計画を進行させることが求められる。「会議場まで来るな」男の言葉に雪月は答えず。</p>
+
+        <p>彼女たちがいる草木の中、雨粒が光る地面と小枝の絡み合う音。湿った空気が肌を侵すような感覚がある。その中で二人は何もかも無駄になる瞬間を見つける。「ここで待っていろ」</p>
+
+        <p>雪月は仲間に向けた短い言葉と共に進むように指示した。「承知しました」彼女たちの声が、雨音の中でも確かに耳に届く。</p>
+
+        <p>密会場所へ到着。周囲には誰もいないかのように静寂が広がる。「皆様お待ちでしょうか」</p>
+
+        <p>雪月は先を歩きながらそう問い掛けたが、返事はない。彼女たちの足音だけが林の中を揺らす。</p>
+
+        <p>しかし突然、背後から複数の人間の気配を感じ取った。「誰だ！？」その声と共に身構える姿勢となった。「罠か」秋田十兵衛の冷静な言葉に雪月は同意した。周囲を見回しながら戦闘態勢に入り、「退散」</p>
+
+        <p>すぐに行動を開始するが、敵もまた動き出した。「動くな！」雨粒が土ぼこりを弾く音と同時に一斉射撃が始まる。</p>
+
+        <p>暗い林の中で雪月は呼吸を整えながら周囲を見渡す。地面の凹凸や木々に隠れた足跡まで見抜き、敵味方それぞれの位置関係を探る。「ここだ」</p>
+
+        <p>突進する音が聞こえた瞬間、彼女は反撃に出た。「止まれ！」叫び声と共に剣を振るう。雨粒が跳ね上がり、水しぶきが乱反射する。</p>
+
+        <p>「退けろ」雪月の身動き一つで仲間たちもまた戦闘に入り、「誰だ!?」</p>
+
+        <p>暗い林の中で敵味方が交錯し、音だけではなく視覚でも混ざる。彼女たちは静かな雨粒の中を駆け抜けるようにして動く。「待て！」</p>
+
+        <p>雪月は冷たい空気を感じながらも冷静に対応する。「止まれ！」剣先から鋭い風が吹き出し、敵の動きを止めさせる。</p>
+
+        <p>その瞬間、「見張りがいる」秋田十兵衛の声が聞こえる。雨粒に濡れた葉っぱの中で光る白い瞳を見つめながら雪月は一言。「誰だ！？」</p>
+
+        <p>彼女たちの足音と剣撃、そして雨粒が木々を叩く音、それが混ざり合いながら闘う。</p>
+
+        <p>「止まれ！」その声と共に雪月は敵に刃先で距離を開け、「退散」仲間たちはすぐに反応し戦場から撤収した。「ここだ」</p>
+
+        <p>再び雨粒が地面と木々を叩く音。彼女たちの足跡だけが湿った土ぼこりの中に残される。</p>
+
+        <p>「雪月！」「大丈夫か？」</p>
+
+        <p>二人は林の中で見つめ合い、お互いの安否確認をするのみだった。「もう帰る」</p>
+
+        <p>静かな空気の中でも雨粒が落ちていく様子を眺めていた。その光景から再び動き出す。「承知しました」</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">裏切り者の告白</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第4章　裏切り者の告白</p>
+
+        <p>夜が深まるにつれ、町の灯りも薄れていく。風雨に揉まれた街路では、石畳の上を水が流れ込んでいる。その音は静かな闇の中でひときわ際立っていた。</p>
+
+        <p>雪月は十兵衛とともに裏切り者だった男と会う場所へ向かって歩く。</p>
+        <p>「今夜も寒いね」</p>
+        <p>十兵衛が言った。</p>
+        <p>「心地よい冷たさだよ」 雪月は答えた。「冬の夜空を見上げると、星はいつもより鮮やかなようじゃ」</p>
+
+        <p>二人は小屋の一室に到着した。男が縄で団体し、顔には布が被せられている。</p>
+        <p>「口をあけて」雪月の声に従い、男は布を取り除いた。</p>
+
+        <p>「なぜ裏切った？」 雪月は静かに問うた。「話してみなさい」</p>
+
+        <p>冷たい風と共に、遠くから犬の唖鳴りが聞こえてきた。</p>
+        <p>「主君を助けようとした。それが間違っていたなら、それはその通りだ」</p>
+        <p>男の声には悔恨があった。</p>
+
+        <p>雪月と十兵衛は黙ったまま聞くだけだった。「裏切り者の身では生き延びるのは難しいだろう？」</p>
+
+        <p>男は答えずに頷いた。窓から差し込む光の中で彼の髪が揺れた。</p>
+        <p>「主君への忠誠心を貫き通すことが、最も高い道徳だと思っていたんだ」</p>
+        <p>雪月は黙って耳を傾けた。「しかし今ではわかる。戦場で命を賭けるよりも苦しい決断が必要だったことを」</p>
+
+        <p>男の言葉に聞こえるのはただ無力感だけだった。</p>
+        <p>「君が主君への忠誠心を感じるなら、それはそれでお構いなし」 雪月は言った。「しかし現実を直視しなければならないことも忘れてはいけない」</p>
+
+        <p>雪月と十兵衛は何も言わずに引き上げた。外では雨粒が石畳に音楽のように落ちていた。</p>
+
+        <p>---</p>
+
+        <p>翌日、雪月は罠につかまった仲間たちの救出作戦を計画した。</p>
+        <p>「今日こそ彼らを取り返す」 雪月の声には決意があった。「裏切り者も含めて」</p>
+
+        <p>天候は相変わらず雨だった。彼女の心の中では曇り空よりもさらに重い雲が広がっていた。</p>
+
+        <p>一行は山裾にある敵陣を進む。そこには、雪月の仲間たちが拘束されており、さらなる危険と恐怖に直面していた。</p>
+        <p>「彼らを見つける」と雪月は言った。「そして引き返す」</p>
+
+        <p>闇の中で足音だけが聞こえてくる中、雪月たちは密かに敵陣を進んだ。その道のりには死体や血痕があり、静かな悲しみと恐怖が漂っていた。</p>
+        <p>「ここだ」 十兵衛は言った。「彼らを見つける」</p>
+
+        <p>仲間たちを取り囲む牢獄へ向かい、雪月は心地よい冷たさの中を進んだ。彼女自身の冷静な表情に揺らぎは何もなかった。</p>
+
+        <p>囚われている仲間を見つけた時、雪月と十兵衛は凍てつく静寂の中で止まった。</p>
+        <p>「助けが出る」</p>
+
+        <p>仲間に告げられた言葉が牢獄内へ響いた瞬間、雪月の瞳に決意が宿った。その表情から、深い冷たく鋭い感情を見ることができる。</p>
+
+        <p>彼らを救うため、雪月は裏切り者と向き合いながら、戦闘が始まった。</p>
+        <p>「これは君たちのために行われる」 雪月は仲間へ向けて言った。「主君への忠誠心ではなく、生き抜くために」</p>
+
+        <p>雨がさらなる音楽のように地に落ちてゆき、雪月の指揮のもと仲間たちは牢獄から脱出した。そして彼らを導いて救出作戦を成功させた。</p>
+
+        <p>---</p>
+
+        <p>夜明けと共に、囚われていた者たちの顔色は少し落ち着いた。</p>
+        <p>「君が来た」</p>
+
+        <p>声も震えることなく語られた言葉に雪月は静かに対応した。「その通り」</p>
+        <p>その後、一行は新たな道を歩き出した。それぞれ異なる視点で世界を見つめ、新たな現実を受け入れる。</p>
+
+        <p>町の灯りが夜明けと共に再び輝き出し、雨粒たちは遠くへと流れていく。</p>
+        <p>「君たちもまた忠誠心を持つべきだ」 雪月は言った。「しかし時にはそれが曲げられることもあるだろう」</p>
+
+        <p>彼女の言葉に聞こえるのはただ決意だけだった。静かな光の中で雪月の影が伸びていた。</p>
+
+        <p>---</p>
+
+        <p>遠くで鳴き声を上げる鳥たち。</p>
+        <p>町から漏れる明かりが、雨粒と共に空へと舞い上がっていく。</p>
+        <p>そして、新たな一日が始まったのである。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">新たな敵の登場</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第5章　新たな敵の登場</p>
+
+        <p>冬の寒さが肌に張り付くように冷たく、雪月の手元で忍び装束の袖口が凍てついていく。夜明け前の薄闇の中で、遠い空から漏れる白銀の光。静かな山里はただ息をひそめていた。</p>
+        <p>木々が霜に濡れた地面を踏みしめる音だけが響き渡る。</p>
+
+        <p>「主君、雪月だ」</p>
+
+        <p>秋田十兵衛の声が耳に届く。彼は慎ましい姿勢で立っていた。その背後には仲間たちも控えていた。</p>
+        <p>彼ら全員が、新たな敵への対策を相談していたのだ。</p>
+
+        <p>「この者は、山伏とも見紛うほど穏やかさの中に威厳を持ち合わせている」</p>
+
+        <p>雪月の前に現れた男は、深い皺に囁くような言葉遣いだった。</p>
+        <p>その目には戦乱の中でも揺るがない確信が宿っている。</p>
+
+        <p>「あなた方は忍びという名を冠す者たちだ。我々とは異なる道を選んだと認識する」</p>
+
+        <p>敵方の首領と称される男、藤堂氏は冷たく言い放つ。彼の声色は冬霜よりも鋭く冴えていた。</p>
+        <p>その傍らには、訓練された兵士たちは黙々と立っている。</p>
+
+        <p>「忠誠心という言葉を前にして揺らいだ者もいるだろうが、それは間違いない道ではない」</p>
+
+        <p>雪月は何度でも直視すべき現実を告げ返す。しかし、それ以上は彼女には何も口にできなかった。</p>
+        <p>ただ静かに息を吸い込む。</p>
+
+        <p>冬の空気は肌に貼り付き、山々からは霧のような靄が立ち上る。</p>
+        <p>雪月の表情は厳しく引き締まっていた。</p>
+        <p>新たな敵との戦いへの覚悟。その先にある決意を感じさせるものがあった。</p>
+
+        <p>「我々とあなた方とは異なる道を選んだのだ」</p>
+
+        <p>藤堂氏の言葉は、冷酷さを帯びていたが同時に説得力も秘めていた。</p>
+        <p>しかし雪月にはそれでもなお、ただ一つだけ確信がある。</p>
+
+        <p>「私たちは忍びとして生きる。その選択こそが私たちにとって正しい道だと信じている」</p>
+
+        <p>秋田十兵衛の言葉に静かに頷く。彼は常に冷静沈着な態度で、仲間たちを見守り続けていた。</p>
+        <p>彼ら全員と共に進むべき道を。</p>
+
+        <p>雪月の目には闇の中でも光る決意が宿っている。</p>
+        <p>その表情は冷たくも温かい何かを持っており、新たな敵相手に一歩前に踏み出す。</p>
+        <p>冬の夜明け前の山里。静寂の中に音もなく動く影がある。</p>
+
+        <p>「ここから戦が始まる」</p>
+
+        <p>雪月は何一つ言葉を発することなくただ静かに頷いただけだった。</p>
+        <p>その表情は決意と共に、新たな試練への準備が既に整っていた。</p>
+
+        <p>冷たい風の中で、彼女たちは歩み始める。その背中からは息遣いすら感じさせないほど鋭さがあった。</p>
+        <p>これから始まる戦いの予感とともに、冬の静寂を搔き乱していく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">里への裏切り者の報告</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第6章　里への裏切り者の報告</p>
+
+        <p>冬の風が強く吹き荒れていた。雪月たち忍びたちは、山々から姿を現し、冷たい土間に入り込んだ。道中は寒さと疲労で唇が震えていた。</p>
+
+        <p>「情報を調べるためには、里へ戻らなければならないだろう」</p>
+        <p>秋田十兵衛の声もまた乾いており、その言葉にも重みがあった。</p>
+        <p>雪月は頷き、息を一つ吐く。背後から聞こえる風切り音に耳を傾けた。</p>
+
+        <p>里までは数時間かかる道程だったが、雪月と仲間たちにとってそれは苦にならなかった。山々の静寂の中に潜んでいた情報は、村の外壁へ到着する頃には幾重にも積み上げられていた。</p>
+        <p>「誰もいないか確認して」</p>
+        <p>雪月は低く囁きながら、黒い影を動かした。</p>
+
+        <p>長屋門を開けると、そこにあるのは静寂のみ。人々が不在であることは明らかだった。</p>
+        <p>雪月は里の長との会談のために中へ入る決意を固めた。その背後には秋田十兵衛も控えていた。</p>
+
+        <p>「何者か来た」</p>
+        <p>家老は早急な足取りでやってきた。「情報を聞きたいそうだ」</p>
+
+        <p>廊下から部屋に入ると、窓枠の外では雪が舞っていた。</p>
+        <p>里の長は静かな息を吐きながら雪月と秋田十兵衛を前にした。</p>
+
+        <p>「裏切り者の情報について語れ」</p>
+        <p>彼女の言葉に応じるように雪月は深呼吸をして、先刻から繰り返し練習してきた報告を始めた。詳細な手口や遭遇場所、敵察能力の分析と推理が含まれていた。</p>
+        <p>長屋の中で聞こえる唯一の音といえば、ただ雪が窓枠に当たる音だけだった。</p>
+
+        <p>「藤堂氏は裏切り者か」</p>
+        <p>里の長の問いかけは冷酷さを帯びているように感じられた。しかし、雪月は何も言わずに頷いた。</p>
+        <p>「そうだとしたら、彼らには他の目的があるはずです」</p>
+
+        <p>秋田十兵衛が話に入ると、室の中は更に静寂になった。</p>
+
+        <p>「藤堂氏についての情報や行動様式から考えれば」</p>
+        <p>彼の声は遠い空を覗くように冷静だった。「裏切り者というより、単純な敵対勢力かもしれません」</p>
+
+        <p>雪月たちは報告を終えただけではなかった。彼らにとって重要なのは真偽を見抜きながら、自分たちが選んだ道に迷わされることなく進むことだった。</p>
+
+        <p>「我々の任務は忍びとして続けられるべきだ」</p>
+        <p>里の長は何も言わずうなずくだけだった。</p>
+        <p>それは一見無意味にも思えた静寂の中で語られた最後の一節。雪月たちはその中で息を潜め、次の動きを考えるための時間を見つけた。</p>
+
+        <p>窓枠から外へと目を向ける度に舞い降りて来る雪はいつまでも続いた。</p>
+        <p>それは、忍びたちがこれから迎える新たな闇への予感と共に揺れていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">裏切り者との決闘</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第7章　裏切り者との決闘</p>
+
+        <p>静寂な朝、霧が深い森に絡みつく。冷たい風が肌を貫き、木々の葉からは露が滴る。遠くで鳥の一羽が啼いていた。</p>
+
+        <p>雪月は剣を鞘に戻し、深呼吸した。「準備万端だ」と秋田十兵衛に向かって声を出す。</p>
+        <p>「彼と会う時間が近づいているな」</p>
+
+        <p>「心に決めろ」</p>
+        <p>雪月の黒い目元が僅かな露に濡れていた。手足は完全に緊張し、血の巡りを感じた。</p>
+
+        <p>裏切り者との決闘場所へ向かって二人は進む。</p>
+        <p>途中で一羽の鶯が音を止めた。「静寂だ」雪月の視線先には薄い霧の中から白黒模様の石碑が見えていた。その周囲に、忍びたちの姿があった。</p>
+
+        <p>「来ている」</p>
+
+        <p>雪月は深呼吸して心持ち息継ぎを滑らせる。</p>
+        <p>「戦う準備をする」</p>
+        <p>秋田十兵衛が短い剣を取り出し鞘から抜く音が、静寂の中に響き渡った。二人の間には一瞬の沈黙があった。</p>
+
+        <p>石碑に座っていた男はゆっくりと立ち上がると雪月を見つめた。</p>
+        <p>「お前を待っていた」</p>
+        <p>「裏切り者だとは知っている」</p>
+
+        <p>相手の言葉を受け止めながらも、雪月の心の中では別の問いが渦巻いていた。「本当の敵か？　それとも...」</p>
+
+        <p>霧は少しずつ晴れ上がり始めた。</p>
+        <p>男はゆっくりと剣を抜き放ち、「答えを求める」と言って前に一歩踏み出した。</p>
+
+        <p>二人の間には静寂しかなかった。風が木々に触れ、小鳥の一羽がまた啼いた。その声が耳に届く度雪月は心の中で問いかける。「本当に彼が敵なのか？」</p>
+
+        <p>「この剣で答えを出そう」</p>
+        <p>男の言葉と共に二人は同時に斬りかかる。</p>
+
+        <p>切っ先がぶつかり合う音が、静寂の中に響いた。一瞬の鋭い光が舞った。</p>
+        <p>雪月と裏切り者の間には僅かな隙間があった。</p>
+
+        <p>「信じるか？」</p>
+
+        <p>それは決闘ではなく対話だった。「心を読み解く戦い」</p>
+        <p>男はさらに剣先を近づけ、静寂の中で口を開いた。</p>
+        <p>「この俺が敵だと決めつけるな...」</p>
+
+        <p>霧の中から新たな光が射し込み始めた。その明るさの中に二人の影があった。</p>
+
+        <p>雪月は一瞬止まった。「信じよう」と彼女は何も言わずに剣を抜き、心地よい風に頬を撫でられながら考えた。</p>
+        <p>「本当の敵か？」</p>
+
+        <p>男と向き合う中で、裏切り者という単純な定義ではなく、「人間」そのものを見る目が生まれていた。</p>
+
+        <p>二人は再び動き出し、静寂の中に剣先が交錯した。霧の中から微かな光が舞った。</p>
+        <p>雪月の足元には黒い土ぼこりが浮かんでいた。「答えを見つけるため」</p>
+
+        <p>冷たい風が吹き、木々を揺らす音だけが響く中で二人は戦う。</p>
+
+        <p>その決闘は長く続き、しかし誰も勝者を宣言しない。僅かな光が射し込み、雪月と裏切り者の姿を見つめている。</p>
+        <p>霧の中から、新たな問いが始まった。「本当の敵とは？」</p>
+        <p>彼女の目に静寂が映った。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">敵対勢力との協定</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第8章　敵対勢力との協定</p>
+
+        <p>夜の帳が降りた山中に静寂が広がる。月明かりに照らされた雪原では、冷たい風が吹き抜けていく。遠くで聞こえるのは木々が揺れる音と雪片を転がす微かな響きだけだ。</p>
+
+        <p>十兵衛の顔には深い皺が刻まれており、その視線はどこか先を見据えていた。</p>
+        <p>「敵対する勢力との協定？」彼女に問い返す声も静かだった。しかし、雪月は何を考えているのかを察したようだ。「これは平和につながる。」</p>
+
+        <p>二人の足音だけが響く中で、山道は夜闇と霜で覆われていた。</p>
+        <p>「本当の敵とは何か？」雪月はつぶやいた。その声もまた静かだった。</p>
+
+        <p>彼女たちは小さな湖畔に辿り着き、水面には月影が浮かんでいた。「ここなら話せる」そう言って十兵衛が腰を下ろす。二人並びに座る。</p>
+        <p>「この地で戦い続ける価値はあるのか？」雪月は問う。「それよりも平和が求められるのでは？」</p>
+
+        <p>彼女たちの息が夜気に溶け込むように消えていく。</p>
+
+        <p>山裾から上がってくる微かな火明かり。それが二人を待っていた他の男たちの姿だ。</p>
+        <p>「両方の首領と会議を開く」雪月は静かに告げた。「戦争ではなく平和を選んだい」</p>
+
+        <p>それぞれが持つ信頼関係を活用し、二つの勢力間での対話を模索する。しかし、その途上には敵意や不信の壁があった。</p>
+
+        <p>「彼女らが提案してくれるのは奇跡のような話だな」男たちは静かに呟く。「でも、一度聞く価値はありそうだ」</p>
+
+        <p>雪月と十兵衛は次々と顔見知りとなる者たちを訪ね歩き、その度に話を広めていった。彼女らの思いが伝わるにつれて、敵対する勢力間での和解も近づいていく。</p>
+
+        <p>湖畔で再会した二人。</p>
+        <p>「進展がある？」十兵衛は問うた。「まだわからない」と雪月。「しかし、動き始めている」</p>
+
+        <p>静寂な夜空に浮かぶ月影。彼女たちの表情には少しでも希望を見つけるために努力が映っていた。</p>
+        <p>「戦いを止めるためなら何だってできる」雪月は言い放ち、「平和のためにね」</p>
+        <p>十兵衛も頷いた。「そうだ、それが今こそ必要なことだ」</p>
+
+        <p>霧が立ち込めてくる。しかし彼女たちの決意と共に夜明けは近づいていく。</p>
+        <p>遠くから聞こえる鳥の声。それは新たなる一日を告げる静かな合図だった。</p>
+
+        <p>湖面に映る月影もまた、微かだが揺れ動いているようだ。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-9">
+      <div class="chapter-header">
+        <span class="chapter-number">第9章</span>
+        <h2 class="chapter-title">里への帰還と復讐</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第9章　里への帰還と復讐</p>
+
+        <p>梅雨の空、細かな雨粒が静かに舞う。湿った土と草木の匂いが鼻腔をくすぐる。雪月は黒服に身を包み、闇夜の中へ消えた。</p>
+
+        <p>「なぜ？」声は冷たく切り裂いた。</p>
+        <p>裏切者の男は驚きの表情で振り返り、「あなたこそ何故ここに？」</p>
+
+        <p>石畳の上で響く足音が静寂を破る。雪月の手には鋭い刃光、その先にあるのは復讐への決意。</p>
+
+        <p>「答えなさい。」</p>
+        <p>男は唇を震わせた。</p>
+        <p>雨粒が二人の間を横切って落ちていく。「裏切りなどしない」と言い聞かせるように強く告げた。</p>
+
+        <p>だが雪月の耳にはそれが嘘にしか響かない。</p>
+        <p>彼女の胸に燃える炎、冷たい刃先。夜闇の中で静寂が深まる。</p>
+
+        <p>「あなた達は全員死んだと聞いていた」</p>
+        <p>男は苦悩しつつ黒い影を視る。「しかし私の忠誠心を疑うな」</p>
+
+        <p>雪月の瞳には虚しさだけ。</p>
+        <p>その背後、雨粒が灯りに反射して星屑のように踊っている。冷たい風が二人を取り囲む。</p>
+
+        <p>「嘘だ」</p>
+        <p>言い放った声は彼女の心と同じように凍てついている。「彼ら全員を裏切って」</p>
+
+        <p>男の表情は混乱から恐怖へと変化していく。</p>
+        <p>雪月、その名前一つで思い出される全ての悲しみ。暗闇に紛れ込んだ青い影。</p>
+
+        <p>「なぜ私だけ生き残った？」</p>
+        <p>問いが鋭く突き刺さる。「復讐のために」男は何も答えられずただ震える姿を曝け出す。</p>
+        <p>雨粒、音色と光が織りなす深夜の絵。二人を見守るように静かに降り注ぐ。</p>
+
+        <p>雪月は深い息を吸い込み、刃先を更に進めつつ言った、「答えなさい」</p>
+        <p>男の声もまた震えている。「信じてほしい」</p>
+
+        <p>「信じられない」刀が光を取り巻きながら彼女の手から離れる。</p>
+        <p>その一撃で全てが決まってしまう。</p>
+
+        <p>風は静まり、雨粒は音もなく落ちていく。闇夜の中で二人だけが残された。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-10">
+      <div class="chapter-header">
+        <span class="chapter-number">第10章</span>
+        <h2 class="chapter-title">平和への道程</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第10章　平和への道程</p>
+
+        <p>春の訪れとともに、雪月は里へ戻った。風が柔らかくなり、桜花舞う通りには人々の笑顔があふれていた。しかし、その表情からはまだどこか緊張感が残っていた。</p>
+
+        <p>「雪月だな」</p>
+
+        <p>肩を叩く声に振り返ると、秋田十兵衛が立っていた。「元気そうだな」と微苦笑する。</p>
+
+        <p>「戻ったばかりで、色々と落ち着かない」</p>
+
+        <p>静かな通りの音しか聞こえない。桜吹雪は風に乗って舞い上がり、やがて消えていった。視界に人波が入り込んでくる。</p>
+
+        <p>里にはかつて一緒に任務を遂行していた仲間たちもいた。彼らは互いを見つめ合ったまま黙り込む。「もう戦乱はないのか」と誰かが問うた。</p>
+
+        <p>「いつまで経っても完全な平和など訪れないだろう」</p>
+
+        <p>雪月の答えに、全員静寂を保ち続ける。春風がそよぐ中で桜花はまだ舞い続けていた。</p>
+
+        <p>里に戻るとすぐに忍者学校へ向かい、訓練を受け始める。戦乱時代とは異なる新たな課題や技術への挑戦が始まった。「平和のためには何が必要か」を教える先生もいるようになった。</p>
+
+        <p>雪月と十兵衛は再び一緒に行動する機会が増えたが、「里に戻ったのは良いことだ」と口に出して言うことはなかった。彼女たち二人とも、かつて共に過ごした日々や仲間との絆について語る余裕はないようだった。「これから何をするか？」という問いには答えを返さず、ただ黙って歩いていく。</p>
+
+        <p>「戦乱の後遺症は大きすぎる」と誰もが口にする。しかし雪月と十兵衛だけはそれ以上何も言わなかった。</p>
+        <p>春風と共に桜花が舞い続ける。</p>
+
+        <p>静かな里に時々聞こえる鈴虫の鳴き声。その中で、戦乱終結後に残された問題や課題を二人三脚で解決し始める。人々は互いを見つめ合いながら歩み続けた。「平和への道程」が始まった。</p>
+
+        <p>春風が桜花を運び去り、次の季節へと導いていく。</p>
+        <p>（続く）</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>女忍者雪月: 戦乱の時代を生き抜く</p>
+    <p>Generated locally with Ollama + Stable Diffusion</p>
+  </footer>
+
+
+  <button class="tts-fab" id="ttsFab" onclick="ttsToggle()" title="Read aloud">
+    <span id="ttsFabIcon">&#x1f50a;</span>
+  </button>
+  <div class="tts-bar" id="ttsBar">
+    <button onclick="ttsPause()" id="ttsPauseBtn">&#x23f8;</button>
+    <button onclick="ttsStop()">&#x23f9;</button>
+    <button onclick="ttsPrev()">&#x23ee;</button>
+    <button onclick="ttsNext()">&#x23ed;</button>
+    <span class="tts-info" id="ttsInfo">Ready</span>
+    <span class="tts-speed">
+      <input type="range" id="ttsSpeed" min="0.5" max="2.0" step="0.1"
+             value="1.0" onchange="ttsSetSpeed(this.value)" />
+      <span id="ttsSpeedVal">1.0x</span>
+    </span>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+    const synth = window.speechSynthesis;
+    let ttsChs = [], ttsI = 0, ttsRate = 1.0, ttsOn = false, ttsPd = false;
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+      if (b) ttsChs.push({
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+    function ttsToggle() {
+      if (!synth) { alert('Speech not supported'); return; }
+      if (ttsOn) { ttsStop(); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+      ttsChs.forEach((c, i) => { if (c.el.offsetTop <= sy) cl = i; });
+      ttsI = cl; ttsOn = true; ttsPd = false;
+      document.getElementById('ttsFab').classList.add('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x23f9;';
+      document.getElementById('ttsBar').classList.add('active');
+      _ttsRead();
+    }
+
+    function _ttsRead() {
+      if (ttsI >= ttsChs.length) { ttsStop(); return; }
+      synth.cancel();
+      const ch = ttsChs[ttsI];
+      document.getElementById('ttsInfo').textContent = ch.title;
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (!ttsOn) return;
+        if (si >= sents.length) {
+          ttsI++;
+          if (ttsI < ttsChs.length) setTimeout(_ttsRead, 800);
+          else ttsStop();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(sents[si].trim());
+        u.lang = 'ja-JP'; u.rate = ttsRate;
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function ttsPause() {
+      if (!ttsOn) return;
+      if (ttsPd) {
+        synth.resume(); ttsPd = false;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+      } else {
+        synth.pause(); ttsPd = true;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x25b6;';
+      }
+    }
+
+    function ttsStop() {
+      synth.cancel(); ttsOn = false; ttsPd = false;
+      document.getElementById('ttsFab').classList.remove('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x1f50a;';
+      document.getElementById('ttsBar').classList.remove('active');
+      document.getElementById('ttsInfo').textContent = 'Ready';
+      document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+    }
+
+    function ttsNext() { if (ttsOn && ttsI < ttsChs.length - 1) { ttsI++; _ttsRead(); } }
+    function ttsPrev() { if (ttsOn && ttsI > 0) { ttsI--; _ttsRead(); } }
+    function ttsSetSpeed(v) {
+      ttsRate = parseFloat(v);
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+    /* ─── Carousel ─── */
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const dots = track.parentElement.querySelectorAll('.carousel-dot');
+      const slides = track.querySelectorAll('.carousel-slide');
+      if (slides.length < 1) return;
+      function updateDots() {
+        const sw = slides[0].offsetWidth + 14;
+        const idx = Math.round(track.scrollLeft / sw);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      track.addEventListener('scroll', updateDots, { passive: true });
+      dots.forEach(d => d.addEventListener('click', () => {
+        const sw = slides[0].offsetWidth + 14;
+        track.scrollTo({ left: parseInt(d.dataset.idx) * sw, behavior: 'smooth' });
+      }));
+      let paused = false, timer = setInterval(() => {
+        if (paused) return;
+        const sw = slides[0].offsetWidth + 14;
+        const mx = track.scrollWidth - track.clientWidth;
+        const nx = track.scrollLeft + sw;
+        track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+      }, 4000);
+      track.addEventListener('touchstart', () => { paused = true; clearInterval(timer); }, { passive: true });
+      track.addEventListener('touchend', () => {
+        paused = false;
+        timer = setInterval(() => {
+          if (paused) return;
+          const sw = slides[0].offsetWidth + 14;
+          const mx = track.scrollWidth - track.clientWidth;
+          const nx = track.scrollLeft + sw;
+          track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+        }, 4000);
+      }, { passive: true });
+    })();
+
+  </script>
+</body>
+</html>
